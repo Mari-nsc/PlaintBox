@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import jakarta.persistence.PrePersist;
 
 @Entity
-public class Reclamacao {
+public class Reclamacao{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -20,14 +20,12 @@ public class Reclamacao {
     public Reclamacao(){
 
     }
-
     public Reclamacao(String titulo, String descricao, String local){
         this.titulo = titulo;
         this.descricao = descricao;
         this.local = local;
         this.dataCriacao = LocalDateTime.now();
     }
-
     public Long getId(){
         return id;
     }
@@ -57,12 +55,11 @@ public class Reclamacao {
     }
     public void setStatus(String status){
         this.status = status;
-    }
-
+    }   
     @PrePersist
-protected void antesDeSalvar() {
-    if (dataCriacao == null) {
+    protected void antesDeSalvar(){
+        if (dataCriacao == null){
         dataCriacao = LocalDateTime.now();
+        }
     }
-}
 }
