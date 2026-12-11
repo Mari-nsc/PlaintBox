@@ -139,6 +139,21 @@
 </head>
 
 <body>
+    <p th:if="${mensagem}"
+   th:text="${mensagem}"
+   id="mensagem-sucesso"
+   style="color: rgb(176, 16, 185); font-weight: bold; text-align: center;">
+</p>
+
+<script>
+    setTimeout(function() {
+        const mensagem = document.getElementById("mensagem-sucesso");
+
+        if (mensagem) {
+            mensagem.style.display = "none";
+        }
+    }, 3000);
+    </script>
 
     <a th:href="@{/adm/login}" class="topo-esquerdo">
         Área administrativa

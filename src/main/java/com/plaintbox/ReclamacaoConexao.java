@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class ReclamacaoConexao {
@@ -32,9 +33,10 @@ public class ReclamacaoConexao {
         return "reclamacao/cadastrar";
     }
  
-    @PostMapping ("/reclamacao/cadastrar")
-    public String cadastrar (@ModelAttribute Reclamacao reclamacao){
+    @PostMapping("/reclamacao/cadastrar")
+public String cadastrar(@ModelAttribute Reclamacao reclamacao, RedirectAttributes redirectAttributes) {
         servico.cadastrar(reclamacao);
+        redirectAttributes.addFlashAttribute("mensagem", "Reclamação enviada com sucesso!");
         return "redirect:/";
     }
     @GetMapping ("/adm/login")
