@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plaintbox - Início</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(248, 187, 197);
+            margin: 0;
+            min-height: 100dvh;
+            font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topo-esquerdo {
+            align-self: flex-start;
+            background-color: #ffffff;
+            border: 3px solid #7e9d9a;
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #111111;
+        }
+
+        .topo-esquerdo:hover {
+            background-color: #f0f0f0;
+        }
+
+        .conteudo-inicial {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .banner-topo {
+            width: 100%;
+            background-color: #ffe8ee;
+            border: 3px solid #7e9d9a;
+            border-radius: 16px;
+            padding: 20px 28px;
+            text-align: center;
+        }
+
+        .banner-topo h1 {
+            margin: 0;
+            font-size: 28px;
+            color: #452437;
+        }
+
+        .botao-reclamacao {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .botao-reclamacao:hover {
+            background-color: #f0f0f0;
+        }
+
+        .lista-inferior {
+            width: 100%;
+            background-color: #ffe8ee;
+            border: 3px solid #7e9d9a;
+            border-radius: 16px;
+            padding: 20px 28px;
+        }
+
+        .lista-inferior h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #452437;
+        }
+
+        .lista-inferior ul {
+            margin: 0;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: clamp(56px, 10vw, 96px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            color: #452437;
+            text-align: center;
+            margin: 0;
+            line-height: 1;
+            text-shadow: 4px 4px 0px #ab7ab9;
+        }
+
+        .logo span {
+            color: #525e5d;
+            text-shadow: 2px 2px 0px #ffe8ee;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 16px;
+            }
+
+            .banner-topo {
+                padding: 18px;
+            }
+
+            .banner-topo h1 {
+                font-size: 24px;
+            }
+
+            .lista-inferior {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a th:href="@{/adm/login}" class="topo-esquerdo">
+        Área administrativa
+    </a>
+
+    <main class="conteudo-inicial">
+
+        <div class="logo">Plaint<span></span>Box</div>
+
+        <section class="banner-topo">
+            <h1>Central de Reclamações</h1>
+        </section>
+
+        <a th:href="@{/reclamacao/cadastrar}" class="botao-reclamacao">
+            Fazer Reclamação
+        </a>
+
+        <section class="lista-inferior">
+
+            <h2>Dicas para enviar sua reclamação</h2>
+
+            <ul>
+                <li>Escreva um título curto e direto que resuma o problema.</li>
+                <li>Informe o local exato onde a ocorrência aconteceu.</li>
+                <li>Descreva os detalhes com clareza para agilizar o atendimento.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

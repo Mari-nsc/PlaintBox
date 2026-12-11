@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plaintbox - Nova Reclamação</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(248, 187, 197);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 20px;
+            font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+        }
+
+        main {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        section {
+            background-color: #ffe8ee;
+            border: 3px solid #7e9d9a;
+            border-radius: 16px;
+            padding: 28px 36px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+            font-size: 28px;
+            color: #452437;
+            margin-top: 0;
+            margin-bottom: 10px;
+            align-self: center;
+        }
+
+        .subtitulo {
+            color: #8d657d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        form div {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #111111;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #000000;
+            background-color: white;
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #7e9d9a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        button {
+            align-self: center;
+            border-radius: 8px;
+            border: 1px solid #000000;
+            background-color: white;
+            color: #000000;
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .voltar {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .voltar a {
+            color: #452437;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .voltar a:hover {
+            color: #b95e91;
+        }
+
+        @media (max-width: 450px) {
+            section {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <section>
+            <h1>Nova Reclamação</h1>
+
+            <p class="subtitulo">
+                Preencha os campos abaixo para registrar sua reclamação.
+            </p>
+
+            <form th:action="@{/reclamacao/cadastrar}" method="post">
+
+                <div>
+                    <label for="titulo">Título:</label>
+                    <input
+                        id="titulo"
+                        name="titulo"
+                        type="text"
+                        placeholder="Ex: Queda de energia ou servidor fora do ar"
+                        required
+                    />
+                </div>
+
+                <div>
+                    <label for="local">Local:</label>
+                    <input
+                        id="local"
+                        name="local"
+                        type="text"
+                        placeholder="Ex: Bloco A, Sala 102 ou Setor X"
+                        required
+                    />
+                </div>
+
+                <div>
+                    <label for="descricao">Sua Reclamação:</label>
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        placeholder="Descreva o problema..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit">
+                    Enviar Reclamação
+                </button>
+
+            </form>
+
+            <div class="voltar">
+                <a href="/">Voltar para o início</a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

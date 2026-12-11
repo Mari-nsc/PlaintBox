@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plaintbox - Painel Administrativo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(248, 187, 197);
+            margin: 0;
+            min-height: 100dvh;
+            font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+            color: #111111;
+        }
+
+        header {
+            background-color: #ffe8ee;
+            border-bottom: 3px solid #7e9d9a;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: #452437;
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .painel-cabecalho {
+            background-color: #ffe8ee;
+            border: 3px solid #7e9d9a;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #452437;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .painel-cabecalho p {
+            color: #8d657d;
+        }
+
+        .lista-reclamacoes {
+            background-color: #ffe8ee;
+            border: 3px solid #7e9d9a;
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .lista-reclamacoes > h3 {
+            color: #452437;
+            font-size: 23px;
+            margin-top: 0;
+        }
+
+        .reclamacao-card {
+            background-color: white;
+            border: 2px solid #7e9d9a;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .reclamacao-card h3 {
+            color: #452437;
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .reclamacao-card p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .reclamacao-card strong {
+            color: #452437;
+        }
+
+        .status {
+            color: #8d657d;
+            font-weight: bold;
+        }
+
+        form {
+            margin-top: 15px;
+        }
+
+        label {
+            display: block;
+            color: #111111;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            background-color: white;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #7e9d9a;
+        }
+
+        button {
+            display: block;
+            margin: 12px auto;
+            border-radius: 8px;
+            border: 1px solid #000000;
+            background-color: white;
+            color: #000000;
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .botao-excluir {
+            color: #a83e60;
+        }
+
+        footer {
+            background-color: #ffe8ee;
+            border-top: 3px solid #7e9d9a;
+            text-align: center;
+            padding: 18px;
+            color: #452437;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .painel-cabecalho,
+            .lista-reclamacoes {
+                padding: 20px;
+            }
+
+            .reclamacao-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a th:href="@{/}">Plaintbox</a>
+
+    <form th:action="@{/adm/logout}" method="post">
+        <button type="submit">
+            Sair
+        </button>
+    </form>
+</header>
+
+<main>
+
+    <section class="painel-cabecalho">
+        <h2>Painel administrativo</h2>
+
+        <p>
+            Gerencie as reclamações recebidas.
+        </p>
+    </section>
+
+    <section class="lista-reclamacoes">
+
+        <h3>Reclamações recebidas</h3>
+
+        <p th:if="${#lists.isEmpty(reclamacoes)}">
+            Nenhuma reclamação foi registrada ainda.
+        </p>
+
+        <article class="reclamacao-card"
+                 th:each="reclamacao : ${reclamacoes}">
+
+            <div class="reclamacao-info">
+
+                <h3 th:text="${reclamacao.titulo}">
+                    Título da reclamação
+                </h3>
+
+                <p>
+                    <strong>Local:</strong>
+                    <span th:text="${reclamacao.local}"></span>
+                </p>
+
+                <p>
+                    <strong>Descrição:</strong>
+                    <span th:text="${reclamacao.descricao}"></span>
+                </p>
+
+                <p>
+                    <strong>Data:</strong>
+                    <span th:text="${#temporals.format(
+                        reclamacao.dataCriacao,
+                        'dd/MM/yyyy HH:mm'
+                    )}">
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Status atual:</strong>
+
+                    <span class="status"
+                          th:text="${reclamacao.status}">
+                    </span>
+                </p>
+
+            </div>
+
+            <form th:action="@{/adm/atualizar-status}"
+                  method="post">
+
+                <input type="hidden"
+                       name="id"
+                       th:value="${reclamacao.id}">
+
+                <label>Atualizar status</label>
+
+                <select name="status" required>
+
+                    <option value="Pendente"
+                            th:selected="${reclamacao.status == 'Pendente'}">
+                        Pendente
+                    </option>
+
+                    <option value="Em andamento"
+                            th:selected="${reclamacao.status == 'Em andamento'}">
+                        Em andamento
+                    </option>
+
+                    <option value="Concluída"
+                            th:selected="${reclamacao.status == 'Concluída'}">
+                        Concluída
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Atualizar status
+                </button>
+
+            </form>
+
+            <form th:action="@{/adm/excluir}"
+                  method="post"
+                  onsubmit="return confirm('Deseja realmente excluir esta reclamação?')">
+
+                <input type="hidden"
+                       name="id"
+                       th:value="${reclamacao.id}">
+
+                <button type="submit" class="botao-excluir">
+                    Excluir reclamação
+                </button>
+
+            </form>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+</body>
+</html>
